@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VisitorManagement.API</name>
+    </assembly>
+    <members>
+        <member name="T:VisitorManagement.API.Controllers.AuthController">
+            <summary>Authentication — login, register, profile, change password</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.AuthController.Login(VisitorManagement.API.DTOs.LoginRequest)">
+            <summary>Login with email and password. Returns JWT access token.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.AuthController.Me">
+            <summary>Get current user profile.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.AuthController.Register(VisitorManagement.API.DTOs.RegisterUserRequest)">
+            <summary>Register a new user. Admin only.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.AuthController.ChangePassword(VisitorManagement.API.DTOs.ChangePasswordRequest)">
+            <summary>Change password for the currently logged-in user.</summary>
+        </member>
+        <member name="T:VisitorManagement.API.Controllers.HostsController">
+            <summary>Host / employee management</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.GetAll(System.String,System.Nullable{System.Boolean},System.Int32,System.Int32)">
+            <summary>List all hosts with optional search, active filter, and pagination.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.GetById(System.Guid)">
+            <summary>Get a single host by ID.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.Create(VisitorManagement.API.DTOs.CreateHostRequest)">
+            <summary>Create a new host. Admin only.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.Update(System.Guid,VisitorManagement.API.DTOs.UpdateHostRequest)">
+            <summary>Update host details. Admin only.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.Deactivate(System.Guid)">
+            <summary>Deactivate a host (soft delete). Admin only.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.HostsController.Reactivate(System.Guid)">
+            <summary>Re-activate a deactivated host. Admin only.</summary>
+        </member>
+        <member name="T:VisitorManagement.API.Controllers.VisitorsController">
+            <summary>Visitor entries — CRUD, check-in/out, QR lookup, dashboard, Excel export</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Create(VisitorManagement.API.DTOs.CreateVisitorEntryRequest)">
+            <summary>Register a new visitor (walk-in or pre-registered).</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Search(System.String,System.String,System.Nullable{System.Guid},System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.String,System.Boolean,System.Int32,System.Int32)">
+            <summary>Search and paginate the visitor log with optional filters.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.GetById(System.Guid)">
+            <summary>Get full visitor detail — includes timeline events and IoT scans.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Update(System.Guid,VisitorManagement.API.DTOs.UpdateVisitorEntryRequest)">
+            <summary>Update a visitor record. Cannot edit checked-out visitors.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Delete(System.Guid)">
+            <summary>Delete a visitor entry. Cannot delete visitors currently checked in. Admin only.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.ScanLookup(System.String)">
+            <summary>Quick QR token lookup for IoT gate scanner — lightweight response.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.SmartScan(VisitorManagement.API.DTOs.SmartScanRequest)">
+            <summary>
+            Smart Scan — one call does lookup + auto check-in or check-out.
+            If visitor is Registered → checks in.
+            If visitor is CheckedIn  → checks out.
+            Returns action taken so the UI can react immediately.
+            </summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.GetByToken(System.String)">
+            <summary>Get full visitor detail by QR token.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.GetQrCode(System.Guid)">
+            <summary>Get a base64 PNG QR code image for a visitor badge.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.CheckIn(VisitorManagement.API.DTOs.CheckInRequest)">
+            <summary>Check in a registered visitor. Optionally includes IoT scan metadata.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.CheckOut(VisitorManagement.API.DTOs.CheckOutRequest)">
+            <summary>Check out a visitor currently inside the premises.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Dashboard">
+            <summary>Dashboard statistics — today's counts, hourly trend, top hosts, purpose breakdown.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.Export(System.String,System.String,System.Nullable{System.Guid},System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>Export visitor log to Excel (.xlsx). Accepts same filters as Search.</summary>
+        </member>
+        <member name="T:VisitorManagement.API.Data.DatabaseSeeder">
+            <summary>
+            Runs on every API startup — safe to call multiple times.
+            Fixes BCrypt password hashes (SQL script inserts 'NEEDS_HASH' placeholder).
+            Hosts table is intentionally left empty — add hosts via Swagger.
+            </summary>
+        </member>
+        <member name="T:VisitorManagement.API.Middleware.ExceptionMiddleware">
+            <summary>
+            Catches unhandled exceptions and converts them to consistent JSON error responses.
+            Registered in Program.cs before all other middleware.
+            </summary>
+        </member>
+        <member name="T:VisitorManagement.API.Migrations.InitAppUsers">
+            <inheritdoc />
+        </member>
+        <member name="M:VisitorManagement.API.Migrations.InitAppUsers.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:VisitorManagement.API.Migrations.InitAppUsers.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:VisitorManagement.API.Migrations.InitAppUsers.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:VisitorManagement.API.Services.VisitorService.SmartScanAsync(VisitorManagement.API.DTOs.SmartScanRequest,System.String)">
+            Single call: looks up by QR token, then auto checks in or out.
+        </member>
+    </members>
+</doc>

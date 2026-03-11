@@ -1,0 +1,84 @@
+2026-03-05 15:52:24.880 +05:30 [INF] Testing database connection...
+2026-03-05 15:52:26.834 +05:30 [INF] Connection OK.
+2026-03-05 15:52:27.793 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-05 15:52:27.807 +05:30 [INF] ===================================================
+2026-03-05 15:52:27.808 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-05 15:52:27.810 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-05 15:52:27.813 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-05 15:52:27.816 +05:30 [INF] ===================================================
+2026-03-05 15:52:52.991 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 3.5707 ms
+2026-03-05 15:52:53.128 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-05 15:52:54.179 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1064.0340 ms
+2026-03-05 15:52:57.084 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.8082 ms
+2026-03-05 15:52:57.087 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.2061 ms
+2026-03-05 15:52:57.633 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 527.6822 ms
+2026-03-05 15:52:57.633 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 410.3869 ms
+2026-03-05 15:53:02.258 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.5057 ms
+2026-03-05 15:53:02.263 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.6819 ms
+2026-03-05 15:53:02.360 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 53.0979 ms
+2026-03-05 15:53:02.385 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 67.1824 ms
+2026-03-05 15:53:03.517 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 38.9926 ms
+2026-03-05 15:53:21.739 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.2393 ms
+2026-03-05 15:53:21.740 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.1331 ms
+2026-03-05 15:53:21.794 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 27.5607 ms
+2026-03-05 15:53:21.833 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 79.6520 ms
+2026-03-05 15:54:58.126 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 2.3990 ms
+2026-03-05 15:54:58.179 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 39.6736 ms
+2026-03-05 15:55:04.768 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.3743 ms
+2026-03-05 15:55:04.769 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.1621 ms
+2026-03-05 15:55:04.816 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 17.1472 ms
+2026-03-05 15:55:04.825 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 36.9558 ms
+2026-03-05 15:55:06.048 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 24.8142 ms
+2026-03-05 16:04:28.678 +05:30 [INF] Testing database connection...
+2026-03-05 16:04:30.254 +05:30 [INF] Connection OK.
+2026-03-05 16:04:31.103 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-05 16:04:31.129 +05:30 [INF] ===================================================
+2026-03-05 16:04:31.134 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-05 16:04:31.140 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-05 16:04:31.146 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-05 16:04:31.153 +05:30 [INF] ===================================================
+2026-03-05 16:06:43.847 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 3.8827 ms
+2026-03-05 16:06:45.197 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1309.9366 ms
+2026-03-05 16:06:46.147 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.4976 ms
+2026-03-05 16:06:46.152 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.2081 ms
+2026-03-05 16:06:46.634 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 465.6880 ms
+2026-03-05 16:06:46.671 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 33.6117 ms
+2026-03-05 16:07:02.331 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.4496 ms
+2026-03-05 16:07:02.332 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.1550 ms
+2026-03-05 16:07:02.394 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 51.1499 ms
+2026-03-05 16:07:02.417 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 68.9080 ms
+2026-03-05 16:07:03.619 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 44.6665 ms
+2026-03-05 16:08:48.630 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 2.3532 ms
+2026-03-05 16:08:49.118 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 453.6328 ms
+2026-03-05 16:08:49.716 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1057 ms
+2026-03-05 16:08:49.721 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1644 ms
+2026-03-05 16:08:49.791 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 54.1867 ms
+2026-03-05 16:08:49.800 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 6.3954 ms
+2026-03-05 16:08:59.833 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.2998 ms
+2026-03-05 16:09:00.195 +05:30 [INF] HTTP GET /api/visitors responded 200 in 339.3894 ms
+2026-03-05 16:09:07.582 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.3331 ms
+2026-03-05 16:09:08.022 +05:30 [INF] HTTP GET /api/hosts responded 200 in 424.0948 ms
+2026-03-05 16:09:22.365 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.1401 ms
+2026-03-05 16:09:22.389 +05:30 [INF] HTTP GET /api/hosts responded 200 in 15.2024 ms
+2026-03-05 16:09:31.545 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.2899 ms
+2026-03-05 16:09:31.572 +05:30 [INF] HTTP GET /api/visitors responded 200 in 19.8902 ms
+2026-03-05 16:09:34.534 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.1008 ms
+2026-03-05 16:09:34.558 +05:30 [INF] HTTP GET /api/hosts responded 200 in 12.0098 ms
+2026-03-05 16:09:38.244 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.0950 ms
+2026-03-05 16:09:38.299 +05:30 [INF] HTTP GET /api/hosts responded 200 in 40.0693 ms
+2026-03-05 16:09:48.755 +05:30 [INF] HTTP OPTIONS /api/hosts/db0a461f-7bc6-49bd-ade5-f49d1bf11db4 responded 204 in 0.0992 ms
+2026-03-05 16:09:48.972 +05:30 [INF] HTTP DELETE /api/hosts/db0a461f-7bc6-49bd-ade5-f49d1bf11db4 responded 204 in 201.9119 ms
+2026-03-05 16:09:48.994 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.3049 ms
+2026-03-05 16:09:49.020 +05:30 [INF] HTTP GET /api/hosts responded 200 in 13.9331 ms
+2026-03-05 16:09:54.632 +05:30 [INF] HTTP OPTIONS /api/hosts/138a4c90-e7b7-4a08-8371-741ca5231fd4 responded 204 in 0.0800 ms
+2026-03-05 16:09:54.659 +05:30 [INF] HTTP DELETE /api/hosts/138a4c90-e7b7-4a08-8371-741ca5231fd4 responded 204 in 14.0962 ms
+2026-03-05 16:09:54.682 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.2213 ms
+2026-03-05 16:09:54.722 +05:30 [INF] HTTP GET /api/hosts responded 200 in 12.6037 ms
+2026-03-05 16:10:03.249 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.1178 ms
+2026-03-05 16:10:03.288 +05:30 [INF] HTTP GET /api/hosts responded 200 in 22.8760 ms
+2026-03-05 16:10:10.128 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.0672 ms
+2026-03-05 16:10:10.250 +05:30 [INF] HTTP GET /api/hosts responded 200 in 101.3402 ms
+2026-03-05 16:10:16.705 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.0590 ms
+2026-03-05 16:10:16.733 +05:30 [INF] HTTP GET /api/hosts responded 200 in 15.5529 ms
+2026-03-05 16:10:22.460 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.3399 ms
+2026-03-05 16:10:22.490 +05:30 [INF] HTTP GET /api/hosts responded 200 in 16.5014 ms

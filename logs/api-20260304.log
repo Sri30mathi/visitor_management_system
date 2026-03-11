@@ -1,0 +1,287 @@
+2026-03-04 11:09:30.627 +05:30 [INF] Checking database connection...
+2026-03-04 11:09:33.413 +05:30 [INF] Connection OK — applying migrations...
+2026-03-04 11:09:33.871 +05:30 [ERR] Failed executing DbCommand (49ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE TABLE [AppUsers] (
+    [UserId] uniqueidentifier NOT NULL DEFAULT (NEWSEQUENTIALID()),
+    [FullName] nvarchar(100) NOT NULL,
+    [Email] nvarchar(150) NOT NULL,
+    [PasswordHash] nvarchar(500) NOT NULL,
+    [Role] nvarchar(50) NOT NULL DEFAULT N'Security',
+    [IsActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL DEFAULT (SYSUTCDATETIME()),
+    [LastLoginAt] datetime2 NULL,
+    CONSTRAINT [PK_AppUsers] PRIMARY KEY ([UserId])
+);
+2026-03-04 11:09:33.905 +05:30 [ERR] Database startup failed: There is already an object named 'AppUsers' in the database.
+Microsoft.Data.SqlClient.SqlException (0x80131904): There is already an object named 'AppUsers' in the database.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 210
+ClientConnectionId:9d927fd2-e207-4807-92c0-12d9748daada
+Error Number:2714,State:6,Class:16
+2026-03-04 11:09:34.016 +05:30 [FTL] Startup failed: There is already an object named 'AppUsers' in the database.
+Microsoft.Data.SqlClient.SqlException (0x80131904): There is already an object named 'AppUsers' in the database.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 210
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 221
+ClientConnectionId:9d927fd2-e207-4807-92c0-12d9748daada
+Error Number:2714,State:6,Class:16
+2026-03-04 11:11:01.524 +05:30 [INF] Checking database connection...
+2026-03-04 11:11:02.732 +05:30 [INF] Connection OK — applying migrations...
+2026-03-04 11:11:02.958 +05:30 [ERR] Failed executing DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE TABLE [AppUsers] (
+    [UserId] uniqueidentifier NOT NULL DEFAULT (NEWSEQUENTIALID()),
+    [FullName] nvarchar(100) NOT NULL,
+    [Email] nvarchar(150) NOT NULL,
+    [PasswordHash] nvarchar(500) NOT NULL,
+    [Role] nvarchar(50) NOT NULL DEFAULT N'Security',
+    [IsActive] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL DEFAULT (SYSUTCDATETIME()),
+    [LastLoginAt] datetime2 NULL,
+    CONSTRAINT [PK_AppUsers] PRIMARY KEY ([UserId])
+);
+2026-03-04 11:11:02.978 +05:30 [ERR] Database startup failed: There is already an object named 'AppUsers' in the database.
+Microsoft.Data.SqlClient.SqlException (0x80131904): There is already an object named 'AppUsers' in the database.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 210
+ClientConnectionId:7e05941f-e7bb-4b45-a84b-5acdf97d157d
+Error Number:2714,State:6,Class:16
+2026-03-04 11:11:03.033 +05:30 [FTL] Startup failed: There is already an object named 'AppUsers' in the database.
+Microsoft.Data.SqlClient.SqlException (0x80131904): There is already an object named 'AppUsers' in the database.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.MigrationCommandExecutor.ExecuteNonQueryAsync(IEnumerable`1 migrationCommands, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 210
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 221
+ClientConnectionId:7e05941f-e7bb-4b45-a84b-5acdf97d157d
+Error Number:2714,State:6,Class:16
+2026-03-04 11:58:51.822 +05:30 [INF] Testing database connection...
+2026-03-04 11:58:53.577 +05:30 [INF] Connection OK.
+2026-03-04 11:58:54.908 +05:30 [INF] Seeded user: admin@corp.com
+2026-03-04 11:58:55.128 +05:30 [INF] Seeded user: security@corp.com
+2026-03-04 11:58:55.430 +05:30 [INF] Seeded 5 hosts.
+2026-03-04 11:58:55.512 +05:30 [INF] DB ready — Users:2 | Hosts:5 | Visitors:0
+2026-03-04 11:58:55.524 +05:30 [INF] ===================================================
+2026-03-04 11:58:55.524 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 11:58:55.524 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 11:58:55.524 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 11:58:55.524 +05:30 [INF] ===================================================
+2026-03-04 11:59:26.483 +05:30 [INF] Testing database connection...
+2026-03-04 11:59:27.572 +05:30 [INF] Connection OK.
+2026-03-04 11:59:28.118 +05:30 [INF] DB ready — Users:2 | Hosts:5 | Visitors:0
+2026-03-04 11:59:28.133 +05:30 [INF] ===================================================
+2026-03-04 11:59:28.136 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 11:59:28.139 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 11:59:28.144 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 11:59:28.148 +05:30 [INF] ===================================================
+2026-03-04 12:02:47.577 +05:30 [INF] Testing database connection...
+2026-03-04 12:02:48.702 +05:30 [INF] Connection OK.
+2026-03-04 12:02:49.275 +05:30 [INF] DB ready — Users:2 | Hosts:5 | Visitors:0
+2026-03-04 12:02:49.290 +05:30 [INF] ===================================================
+2026-03-04 12:02:49.293 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 12:02:49.296 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 12:02:49.299 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 12:02:49.301 +05:30 [INF] ===================================================
+2026-03-04 12:03:13.721 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 12:03:16.621 +05:30 [INF] HTTP GET /swagger/index.html responded 404 in 2902.4095 ms
+2026-03-04 12:03:16.687 +05:30 [INF] HTTP GET /swagger/index.html responded 404 in 6.7625 ms
+2026-03-04 12:03:19.772 +05:30 [INF] HTTP GET /swagger/index.html responded 404 in 8.9103 ms
+2026-03-04 12:03:21.079 +05:30 [INF] HTTP GET /swagger/index.html responded 404 in 0.4319 ms
+2026-03-04 12:04:46.535 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1299.9531 ms
+2026-03-04 12:26:29.504 +05:30 [INF] HTTP POST /api/hosts responded 401 in 22.0338 ms
+2026-03-04 12:26:36.473 +05:30 [INF] HTTP POST /api/hosts responded 401 in 9.1417 ms
+2026-03-04 12:26:49.124 +05:30 [INF] HTTP POST /api/hosts responded 401 in 7.6244 ms
+2026-03-04 12:54:36.346 +05:30 [INF] Testing database connection...
+2026-03-04 13:40:53.482 +05:30 [INF] Testing database connection...
+2026-03-04 13:41:05.887 +05:30 [ERR] DB startup error: Cannot connect to VisitorDB. Check connection string.
+System.Exception: Cannot connect to VisitorDB. Check connection string.
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 162
+2026-03-04 13:41:05.937 +05:30 [FTL] Application startup failed
+System.Exception: Cannot connect to VisitorDB. Check connection string.
+   at Program.<Main>$(String[] args) in D:\intern_project\new_back\visitor_management_api\Program.cs:line 162
+2026-03-04 14:12:59.796 +05:30 [INF] Testing database connection...
+2026-03-04 14:13:00.773 +05:30 [INF] Connection OK.
+2026-03-04 14:13:01.758 +05:30 [INF] Seeded: admin@corp.com
+2026-03-04 14:13:01.905 +05:30 [INF] Seeded: security@corp.com
+2026-03-04 14:13:02.114 +05:30 [INF] DB ready — Users:2 | Hosts:0 | Visitors:0
+2026-03-04 14:13:02.126 +05:30 [INF] ===================================================
+2026-03-04 14:13:02.129 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:13:02.131 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:13:02.133 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:13:02.135 +05:30 [INF] ===================================================
+2026-03-04 14:14:31.105 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 14:14:34.037 +05:30 [INF] HTTP POST /api/hosts responded 401 in 2935.3341 ms
+2026-03-04 14:18:08.728 +05:30 [INF] HTTP POST /api/hosts responded 401 in 8.8023 ms
+2026-03-04 14:19:01.980 +05:30 [INF] HTTP POST /api/hosts responded 401 in 3.1662 ms
+2026-03-04 14:19:19.817 +05:30 [INF] HTTP POST /api/hosts responded 401 in 0.2373 ms
+2026-03-04 14:19:25.342 +05:30 [INF] HTTP POST /api/hosts responded 401 in 0.3777 ms
+2026-03-04 14:25:58.380 +05:30 [INF] Testing database connection...
+2026-03-04 14:25:59.193 +05:30 [INF] Connection OK.
+2026-03-04 14:25:59.618 +05:30 [INF] DB ready — Users:2 | Hosts:0 | Visitors:0
+2026-03-04 14:25:59.626 +05:30 [INF] ===================================================
+2026-03-04 14:25:59.628 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:25:59.629 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:25:59.631 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:25:59.632 +05:30 [INF] ===================================================
+2026-03-04 14:27:24.032 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 14:27:24.571 +05:30 [INF] HTTP POST /api/hosts responded 201 in 539.6619 ms
+2026-03-04 14:28:12.230 +05:30 [INF] HTTP GET /api/hosts responded 401 in 15.4683 ms
+2026-03-04 14:28:14.465 +05:30 [INF] HTTP GET /api/hosts responded 401 in 5.2233 ms
+2026-03-04 14:28:14.774 +05:30 [INF] HTTP GET /api/hosts responded 401 in 0.4041 ms
+2026-03-04 14:30:28.445 +05:30 [INF] Testing database connection...
+2026-03-04 14:30:29.240 +05:30 [INF] Connection OK.
+2026-03-04 14:30:29.634 +05:30 [INF] DB ready — Users:2 | Hosts:1 | Visitors:0
+2026-03-04 14:30:29.645 +05:30 [INF] ===================================================
+2026-03-04 14:30:29.646 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:30:29.649 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:30:29.650 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:30:29.651 +05:30 [INF] ===================================================
+2026-03-04 14:30:58.666 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 14:30:58.947 +05:30 [INF] HTTP POST /api/hosts responded 409 in 282.6454 ms
+2026-03-04 14:31:34.663 +05:30 [INF] HTTP POST /api/hosts responded 201 in 318.7528 ms
+2026-03-04 14:31:39.488 +05:30 [INF] HTTP POST /api/hosts responded 409 in 11.5720 ms
+2026-03-04 14:49:39.798 +05:30 [INF] Testing database connection...
+2026-03-04 14:49:41.201 +05:30 [INF] Connection OK.
+2026-03-04 14:49:41.632 +05:30 [INF] DB ready — Users:2 | Hosts:2 | Visitors:0
+2026-03-04 14:49:41.641 +05:30 [INF] ===================================================
+2026-03-04 14:49:41.643 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:49:41.645 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:49:41.647 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:49:41.649 +05:30 [INF] ===================================================
+2026-03-04 14:50:51.311 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 14:50:51.781 +05:30 [INF] HTTP POST /api/hosts responded 201 in 470.8695 ms
+2026-03-04 14:51:57.159 +05:30 [INF] HTTP DELETE /api/hosts/DB0A461F-7BC6-49BD-ADE5-F49D1BF11DB4 responded 204 in 162.7478 ms
+2026-03-04 14:52:38.658 +05:30 [INF] HTTP DELETE /api/hosts/DB0A461F-7BC6-49BD-ADE5-F49D1BF11DB4 responded 204 in 98.2765 ms
+2026-03-04 14:53:52.074 +05:30 [INF] HTTP DELETE /api/hosts/A16DBF2C-E712-450B-A66D-2872EF0EE184 responded 204 in 93.5491 ms
+2026-03-04 14:55:13.403 +05:30 [INF] HTTP DELETE /api/hosts/A16DBF2C-E712-450B-A66D-2872EF0EE184 responded 204 in 27.1783 ms
+2026-03-04 14:55:23.187 +05:30 [INF] HTTP DELETE /api/hosts/A16DBF2C-E712-450B-A66D-2872EF0EE184 responded 204 in 21.6755 ms
+2026-03-04 14:55:52.572 +05:30 [INF] Testing database connection...
+2026-03-04 14:55:53.759 +05:30 [INF] Connection OK.
+2026-03-04 14:55:54.407 +05:30 [INF] DB ready — Users:2 | Hosts:3 | Visitors:0
+2026-03-04 14:55:54.422 +05:30 [INF] ===================================================
+2026-03-04 14:55:54.425 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:55:54.428 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:55:54.432 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:55:54.436 +05:30 [INF] ===================================================
+2026-03-04 14:56:00.751 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 14:56:01.234 +05:30 [INF] HTTP DELETE /api/hosts/A16DBF2C-E712-450B-A66D-2872EF0EE184 responded 204 in 487.9704 ms
+2026-03-04 14:56:22.578 +05:30 [INF] HTTP DELETE /api/hosts/9E600D1F-51AE-4AE8-8B0C-85E7F416E48B responded 204 in 165.6037 ms
+2026-03-04 14:57:46.852 +05:30 [INF] HTTP DELETE /api/hosts/9E600D1F-51AE-4AE8-8B0C-85E7F416E48B responded 204 in 41.0127 ms
+2026-03-04 14:58:06.321 +05:30 [INF] Testing database connection...
+2026-03-04 14:58:07.313 +05:30 [INF] Connection OK.
+2026-03-04 14:58:07.827 +05:30 [INF] DB ready — Users:2 | Hosts:3 | Visitors:0
+2026-03-04 14:58:07.847 +05:30 [INF] ===================================================
+2026-03-04 14:58:07.852 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 14:58:07.855 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 14:58:07.859 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 14:58:07.863 +05:30 [INF] ===================================================
+2026-03-04 15:01:42.698 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 15:01:43.156 +05:30 [INF] HTTP DELETE /api/hosts/9E600D1F-51AE-4AE8-8B0C-85E7F416E48B responded 204 in 459.8840 ms
+2026-03-04 15:17:13.095 +05:30 [INF] HTTP POST /api/visitors responded 401 in 24.0696 ms
+2026-03-04 15:18:20.655 +05:30 [INF] HTTP POST /api/visitors responded 401 in 6.6548 ms
+2026-03-04 15:27:57.574 +05:30 [INF] Testing database connection...
+2026-03-04 15:27:59.082 +05:30 [INF] Connection OK.
+2026-03-04 15:27:59.671 +05:30 [INF] DB ready — Users:2 | Hosts:3 | Visitors:0
+2026-03-04 15:27:59.686 +05:30 [INF] ===================================================
+2026-03-04 15:27:59.688 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 15:27:59.690 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 15:27:59.691 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 15:27:59.693 +05:30 [INF] ===================================================
+2026-03-04 15:28:05.535 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-04 15:28:07.211 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1677.6470 ms
+2026-03-04 15:28:32.755 +05:30 [INF] HTTP POST /api/visitors responded 400 in 304.1319 ms
+2026-03-04 15:29:20.185 +05:30 [INF] HTTP GET /api/hosts responded 200 in 315.0157 ms
+2026-03-04 15:30:02.181 +05:30 [INF] HTTP DELETE /api/hosts/9E600D1F-51AE-4AE8-8B0C-85E7F416E48B responded 204 in 76.0674 ms
+2026-03-04 15:30:36.747 +05:30 [INF] HTTP POST /api/hosts responded 201 in 135.8178 ms
+2026-03-04 15:31:03.119 +05:30 [INF] HTTP DELETE /api/hosts/138A4C90-E7B7-4A08-8371-741CA5231FD4 responded 204 in 29.5047 ms
+2026-03-04 15:31:24.847 +05:30 [INF] HTTP PUT /api/hosts/138A4C90-E7B7-4A08-8371-741CA5231FD4 responded 400 in 81.0930 ms
+2026-03-04 15:31:33.505 +05:30 [INF] HTTP PUT /api/hosts/138A4C90-E7B7-4A08-8371-741CA5231FD4 responded 400 in 1.9910 ms
+2026-03-04 15:32:11.682 +05:30 [INF] HTTP PUT /api/hosts/DB0A461F-7BC6-49BD-ADE5-F49D1BF11DB4 responded 400 in 2.2541 ms
+2026-03-04 15:32:30.106 +05:30 [INF] HTTP POST /api/hosts/DB0A461F-7BC6-49BD-ADE5-F49D1BF11DB4/reactivate responded 204 in 79.9928 ms
+2026-03-04 15:33:09.403 +05:30 [INF] HTTP GET /api/hosts responded 200 in 65.2080 ms
+2026-03-04 15:34:55.098 +05:30 [INF] HTTP POST /api/visitors responded 400 in 17.6081 ms
+2026-03-04 15:35:25.225 +05:30 [INF] HTTP POST /api/hosts/138A4C90-E7B7-4A08-8371-741CA5231FD4/reactivate responded 204 in 92.0304 ms
+2026-03-04 15:35:35.568 +05:30 [INF] HTTP POST /api/visitors responded 201 in 326.7929 ms
+2026-03-04 15:38:26.248 +05:30 [INF] HTTP POST /api/visitors/checkin responded 200 in 104.8193 ms
+2026-03-04 15:39:10.793 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 199.1276 ms
+2026-03-04 16:00:50.446 +05:30 [INF] Testing database connection...
+2026-03-04 16:00:52.022 +05:30 [INF] Connection OK.
+2026-03-04 16:00:52.727 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-04 16:00:52.738 +05:30 [INF] ===================================================
+2026-03-04 16:00:52.740 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 16:00:52.742 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 16:00:52.745 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 16:00:52.748 +05:30 [INF] ===================================================
+2026-03-04 16:51:13.019 +05:30 [INF] Testing database connection...
+2026-03-04 16:51:14.996 +05:30 [INF] Connection OK.
+2026-03-04 16:51:15.920 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-04 16:51:15.940 +05:30 [INF] ===================================================
+2026-03-04 16:51:15.945 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-04 16:51:15.953 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-04 16:51:15.961 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-04 16:51:15.966 +05:30 [INF] ===================================================

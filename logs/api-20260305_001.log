@@ -1,0 +1,150 @@
+2026-03-05 16:06:22.823 +05:30 [INF] Testing database connection...
+2026-03-05 16:06:24.236 +05:30 [INF] Connection OK.
+2026-03-05 16:06:25.484 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-05 16:06:25.500 +05:30 [INF] ===================================================
+2026-03-05 16:06:25.502 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-05 16:06:25.505 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-05 16:06:25.509 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-05 16:06:25.511 +05:30 [INF] ===================================================
+2026-03-05 16:06:25.606 +05:30 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ ---> System.Net.Sockets.SocketException (10048): Only one usage of each socket address (protocol/network address/port) is normally permitted.
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.DefaultAddressStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-03-05 16:06:25.638 +05:30 [FTL] Application startup failed
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ ---> System.Net.Sockets.SocketException (10048): Only one usage of each socket address (protocol/network address/port) is normally permitted.
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.DefaultAddressStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Program.<Main>$(String[] args) in D:\intern_project\original\visitor_management_api\Program.cs:line 201
+2026-03-05 16:21:44.520 +05:30 [INF] Testing database connection...
+2026-03-05 16:21:46.439 +05:30 [INF] Connection OK.
+2026-03-05 16:21:47.491 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:1
+2026-03-05 16:21:47.528 +05:30 [INF] ===================================================
+2026-03-05 16:21:47.535 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-05 16:21:47.545 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-05 16:21:47.554 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-05 16:21:47.564 +05:30 [INF] ===================================================
+2026-03-05 16:26:53.069 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 6.8337 ms
+2026-03-05 16:26:54.706 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1590.0170 ms
+2026-03-05 16:26:57.291 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.4379 ms
+2026-03-05 16:26:57.291 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 1.4612 ms
+2026-03-05 16:26:57.868 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 548.7291 ms
+2026-03-05 16:26:57.905 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 26.8329 ms
+2026-03-05 16:34:25.770 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 13.3424 ms
+2026-03-05 16:34:26.783 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 965.0692 ms
+2026-03-05 16:34:29.012 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1817 ms
+2026-03-05 16:34:29.012 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1952 ms
+2026-03-05 16:34:29.173 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 141.8448 ms
+2026-03-05 16:34:29.202 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 24.3281 ms
+2026-03-05 16:35:24.807 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.1316 ms
+2026-03-05 16:35:24.809 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 7.9850 ms
+2026-03-05 16:35:24.988 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 144.2772 ms
+2026-03-05 16:35:25.094 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 267.9821 ms
+2026-03-05 16:35:26.213 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 63.0583 ms
+2026-03-05 16:35:33.456 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.4518 ms
+2026-03-05 16:35:33.863 +05:30 [INF] HTTP GET /api/visitors responded 200 in 383.5586 ms
+2026-03-05 16:35:52.634 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.1296 ms
+2026-03-05 16:35:52.673 +05:30 [INF] HTTP GET /api/visitors responded 200 in 32.7663 ms
+2026-03-05 16:36:05.852 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.1661 ms
+2026-03-05 16:36:06.427 +05:30 [INF] HTTP GET /api/hosts responded 200 in 558.0057 ms
+2026-03-05 16:36:53.432 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.5766 ms
+2026-03-05 16:36:53.545 +05:30 [INF] HTTP GET /api/hosts responded 200 in 99.3367 ms
+2026-03-05 16:36:57.529 +05:30 [INF] HTTP OPTIONS /api/hosts/a16dbf2c-e712-450b-a66d-2872ef0ee184/reactivate responded 204 in 0.1726 ms
+2026-03-05 16:36:57.793 +05:30 [INF] HTTP POST /api/hosts/a16dbf2c-e712-450b-a66d-2872ef0ee184/reactivate responded 204 in 246.0015 ms
+2026-03-05 16:37:45.566 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.9926 ms
+2026-03-05 16:37:45.578 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.0933 ms
+2026-03-05 16:37:45.722 +05:30 [INF] HTTP GET /api/hosts responded 200 in 127.0823 ms
+2026-03-05 16:37:45.725 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 73.0711 ms
+2026-03-05 16:37:47.178 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1612 ms
+2026-03-05 16:37:47.247 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 53.8329 ms
+2026-03-05 16:37:52.902 +05:30 [INF] HTTP OPTIONS /api/hosts/db0a461f-7bc6-49bd-ade5-f49d1bf11db4/reactivate responded 204 in 0.1583 ms
+2026-03-05 16:37:52.972 +05:30 [INF] HTTP POST /api/hosts/db0a461f-7bc6-49bd-ade5-f49d1bf11db4/reactivate responded 204 in 51.8692 ms
+2026-03-05 16:37:56.762 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.0546 ms
+2026-03-05 16:37:56.822 +05:30 [INF] HTTP GET /api/hosts responded 200 in 49.2866 ms
+2026-03-05 16:38:32.040 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.1217 ms
+2026-03-05 16:38:32.964 +05:30 [INF] HTTP POST /api/visitors responded 201 in 905.4407 ms
+2026-03-05 16:38:37.153 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.1337 ms
+2026-03-05 16:38:37.271 +05:30 [INF] HTTP GET /api/visitors responded 200 in 84.3040 ms
+2026-03-05 16:38:41.150 +05:30 [INF] HTTP OPTIONS /api/visitors responded 204 in 0.1700 ms
+2026-03-05 16:38:41.301 +05:30 [INF] HTTP GET /api/visitors responded 200 in 132.1415 ms
+2026-03-05 16:42:01.116 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.1290 ms
+2026-03-05 16:42:01.168 +05:30 [INF] HTTP GET /api/hosts responded 200 in 38.0339 ms
+2026-03-05 16:42:44.837 +05:30 [INF] HTTP OPTIONS /api/hosts responded 204 in 0.2806 ms
+2026-03-05 16:42:44.888 +05:30 [INF] HTTP GET /api/hosts responded 200 in 37.7135 ms
+2026-03-05 21:23:32.003 +05:30 [INF] Testing database connection...
+2026-03-05 21:23:33.579 +05:30 [INF] Connection OK.
+2026-03-05 21:23:34.314 +05:30 [INF] DB ready — Users:2 | Hosts:4 | Visitors:2
+2026-03-05 21:23:34.332 +05:30 [INF] ===================================================
+2026-03-05 21:23:34.335 +05:30 [INF]  API running  → http://localhost:5000
+2026-03-05 21:23:34.339 +05:30 [INF]  Swagger UI   → http://localhost:5000
+2026-03-05 21:23:34.346 +05:30 [INF]  Health check → http://localhost:5000/health
+2026-03-05 21:23:34.352 +05:30 [INF] ===================================================
+2026-03-05 21:32:42.405 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 8.3442 ms
+2026-03-05 21:32:44.456 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1980.9681 ms
+2026-03-05 21:32:46.875 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 4.8024 ms
+2026-03-05 21:32:46.888 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 1.1531 ms
+2026-03-05 21:32:47.645 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 694.6923 ms
+2026-03-05 21:32:47.691 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 43.1502 ms
+2026-03-05 21:33:31.144 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.3257 ms
+2026-03-05 21:33:31.145 +05:30 [INF] HTTP OPTIONS /api/auth/me responded 204 in 0.2375 ms
+2026-03-05 21:33:31.208 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 50.4982 ms
+2026-03-05 21:33:31.227 +05:30 [INF] HTTP GET /api/auth/me responded 200 in 58.1856 ms
+2026-03-05 21:33:32.421 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 20.0109 ms
+2026-03-05 21:36:25.946 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 1.8715 ms
+2026-03-05 21:36:26.435 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 473.2804 ms
+2026-03-05 21:36:28.613 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.2587 ms
+2026-03-05 21:36:28.617 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.4317 ms
+2026-03-05 21:36:28.728 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 61.8897 ms
+2026-03-05 21:36:28.745 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 12.7177 ms
+2026-03-05 21:42:51.581 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 3.6099 ms
+2026-03-05 21:42:52.301 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 687.1752 ms
+2026-03-05 21:42:54.538 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 1.6356 ms
+2026-03-05 21:42:54.542 +05:30 [INF] HTTP OPTIONS /api/visitors/dashboard responded 204 in 0.1308 ms
+2026-03-05 21:42:54.776 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 205.5937 ms
+2026-03-05 21:42:54.802 +05:30 [INF] HTTP GET /api/visitors/dashboard responded 200 in 21.1911 ms
