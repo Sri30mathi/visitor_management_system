@@ -380,3 +380,4 @@ D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\VisitorManage
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\VisitorManagement.API.pdb
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\visitormanagement.api.genruntimeconfig.cache
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\ref\VisitorManagement.API.dll
+D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\visitormanagement.api.sourcelink.json
