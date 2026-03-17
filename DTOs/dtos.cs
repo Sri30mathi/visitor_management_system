@@ -275,5 +275,45 @@ public record QrCodeResponse(
 // ─────────────────────────────────────────────────────────
 //  Common response envelopes
 // ─────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────────────────────
+//  Mobile check — active visit & visit history
+// ─────────────────────────────────────────────────────────────
+public record ActiveVisitResponse(
+    Guid     EntryId,
+    string   VisitorName,
+    string   Mobile,
+    string?  Company,
+    string   Purpose,
+    string   HostName,
+    string   HostDepartment,
+    string   Status,
+    DateTime VisitDateTime,
+    DateTime? CheckInTime,
+    string?  QrToken,
+    int      TotalVisits        // how many times this mobile has visited
+);
+
+public record VisitHistoryItem(
+    Guid      EntryId,
+    string    Purpose,
+    string    HostName,
+    string    HostDepartment,
+    string    Status,
+    DateTime  VisitDateTime,
+    DateTime? CheckInTime,
+    DateTime? CheckOutTime,
+    int?      DurationMinutes
+);
+
+
+// ─────────────────────────────────────────────────────────────
+//  Registration QR
+// ─────────────────────────────────────────────────────────────
+public record RegistrationQrDto(
+    string RegistrationUrl,
+    string QrImageBase64
+);
+
 public record ApiResponse<T>(bool Success, string Message, T? Data = default);
 public record ApiError(bool Success, string Message, Dictionary<string, string[]>? Errors = null);

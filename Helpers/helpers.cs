@@ -39,13 +39,13 @@ public static class QrTokenHelper
 // ─────────────────────────────────────────────────────────
 public static class QrImageHelper
 {
-    public static string GenerateBase64Png(string content)
+    public static string GenerateBase64Png(string content, int pixelsPerModule = 6)
     {
         using var gen  = new QRCodeGenerator();
         var data       = gen.CreateQrCode(content, QRCodeGenerator.ECCLevel.M);
         using var code = new PngByteQRCode(data);
         // Base64InsertLineBreaks is the default — use None so Flutter can decode without stripping newlines
-        return Convert.ToBase64String(code.GetGraphic(6), Base64FormattingOptions.None);
+        return Convert.ToBase64String(code.GetGraphic(pixelsPerModule), Base64FormattingOptions.None);
     }
 }
 

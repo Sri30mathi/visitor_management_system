@@ -87,6 +87,12 @@
         <member name="M:VisitorManagement.API.Controllers.VisitorsController.Export(System.String,System.String,System.Nullable{System.Guid},System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
             <summary>Export visitor log to Excel (.xlsx). Accepts same filters as Search.</summary>
         </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.CheckMobile(System.String)">
+            <summary>Check if a mobile number has an active (Registered/CheckedIn) visit.</summary>
+        </member>
+        <member name="M:VisitorManagement.API.Controllers.VisitorsController.VisitHistory(System.String)">
+            <summary>Get full visit history for a mobile number (last 20 visits).</summary>
+        </member>
         <member name="T:VisitorManagement.API.Data.DatabaseSeeder">
             <summary>
             Runs on every API startup — safe to call multiple times.

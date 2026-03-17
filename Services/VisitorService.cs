@@ -22,17 +22,24 @@ public interface IVisitorService
     Task<byte[]>                       ExportToExcelAsync(VisitorLogFilter filter);
     Task<QrCodeResponse>               GetQrCodeAsync(Guid entryId);
     Task<SmartScanResponse>            SmartScanAsync(SmartScanRequest req, string actorId);
+    Task<ActiveVisitResponse?>         CheckMobileAsync(string mobile);
+    Task<List<VisitHistoryItem>>       GetVisitHistoryAsync(string mobile);
 }
 
 public class VisitorService : IVisitorService
 {
-    private readonly AppDbContext            _db;
-    private readonly ILogger<VisitorService> _logger;
+    private readonly AppDbContext             _db;
+    private readonly ILogger<VisitorService>  _logger;
+    private readonly INotificationService     _notify;
 
-    public VisitorService(AppDbContext db, ILogger<VisitorService> logger)
+    public VisitorService(
+        AppDbContext db,
+        ILogger<VisitorService> logger,
+        INotificationService notify)
     {
         _db     = db;
         _logger = logger;
+        _notify = notify;
     }
 
     // ── Create ────────────────────────────────────────────────
@@ -44,6 +51,21 @@ public class VisitorService : IVisitorService
 
         if (!host.IsActive)
             throw new InvalidOperationException("Cannot assign an inactive host.");
+
+        // ── Server-side duplicate guard ───────────────────────
+        // Prevent re-registration if an active visit already exists for this mobile
+        var mobile = req.Mobile.Trim();
+        var activeVisit = await _db.VisitorEntries
+            .Where(v => v.Mobile == mobile &&
+                        (v.Status == VisitorStatus.Registered ||
+                         v.Status == VisitorStatus.CheckedIn))
+            .FirstOrDefaultAsync();
+
+        if (activeVisit != null)
+            throw new InvalidOperationException(
+                $"Visitor with mobile {mobile} already has an active visit " +
+                $"(Status: {activeVisit.Status}, ID: {activeVisit.EntryId}). " +
+                "Please check out the existing visit before registering again.");
 
         var entry = new VisitorEntry
         {
@@ -73,6 +95,30 @@ public class VisitorService : IVisitorService
 
         await _db.SaveChangesAsync();
         entry.Host = host;
+
+        // Send notification — awaited directly so errors surface in logs immediately
+        try
+        {
+            var qr      = QrImageHelper.GenerateBase64Png(entry.QrToken!);
+            var payload = new NotificationPayload(
+                VisitorName:    entry.VisitorName,
+                Mobile:         entry.Mobile,
+                Email:          entry.Email,
+                Company:        entry.Company,
+                Purpose:        entry.Purpose,
+                HostName:       host.Name,
+                HostDepartment: host.Department,
+                QrToken:        entry.QrToken!,
+                QrImageBase64:  qr,
+                EventTime:      DateTime.UtcNow
+            );
+            await _notify.SendRegistrationNotificationAsync(payload);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Registration notification failed for {Name}", entry.VisitorName);
+        }
+
         return MappingHelper.ToDto(entry);
     }
 
@@ -236,6 +282,30 @@ public class VisitorService : IVisitorService
         });
 
         await _db.SaveChangesAsync();
+
+        // Send check-in notification — awaited so errors appear in logs immediately
+        try
+        {
+            var host = await _db.Hosts.FindAsync(entry.HostId);
+            var qr   = QrImageHelper.GenerateBase64Png(entry.QrToken!);
+            var payload = new NotificationPayload(
+                VisitorName:    entry.VisitorName,
+                Mobile:         entry.Mobile,
+                Email:          entry.Email,
+                Company:        entry.Company,
+                Purpose:        entry.Purpose,
+                HostName:       host?.Name       ?? "N/A",
+                HostDepartment: host?.Department ?? "N/A",
+                QrToken:        entry.QrToken!,
+                QrImageBase64:  qr,
+                EventTime:      now
+            );
+            await _notify.SendCheckInNotificationAsync(payload);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Check-in notification failed for {Name}", entry.VisitorName);
+        }
 
         return new CheckInOutResponse(entry.EntryId, entry.VisitorName,
             "CheckedIn", now, "Check-in recorded successfully.", null);
@@ -494,4 +564,69 @@ public class VisitorService : IVisitorService
             entry.QrToken,
             QrImageHelper.GenerateBase64Png(entry.QrToken));
     }
+
+    // ── Check mobile — active visit ───────────────────────────
+    public async Task<ActiveVisitResponse?> CheckMobileAsync(string mobile)
+    {
+        var normalised = mobile.Trim();
+
+        // Find any active (Registered or CheckedIn) visit for this mobile
+        var entry = await _db.VisitorEntries
+            .Include(v => v.Host)
+            .Where(v => v.Mobile == normalised &&
+                        (v.Status == VisitorStatus.Registered ||
+                         v.Status == VisitorStatus.CheckedIn))
+            .OrderByDescending(v => v.VisitDateTime)
+            .FirstOrDefaultAsync();
+
+        if (entry is null) return null;
+
+        var totalVisits = await _db.VisitorEntries
+            .CountAsync(v => v.Mobile == normalised);
+
+        return new ActiveVisitResponse(
+            EntryId:        entry.EntryId,
+            VisitorName:    entry.VisitorName,
+            Mobile:         entry.Mobile,
+            Company:        entry.Company,
+            Purpose:        entry.Purpose,
+            HostName:       entry.Host?.Name       ?? "N/A",
+            HostDepartment: entry.Host?.Department ?? "N/A",
+            Status:         entry.Status.ToString(),
+            VisitDateTime:  entry.VisitDateTime,
+            CheckInTime:    entry.CheckInTime,
+            QrToken:        entry.QrToken,
+            TotalVisits:    totalVisits
+        );
+    }
+
+    // ── Visit history for a mobile number ─────────────────────
+    public async Task<List<VisitHistoryItem>> GetVisitHistoryAsync(string mobile)
+    {
+        var entries = await _db.VisitorEntries
+            .Include(v => v.Host)
+            .Where(v => v.Mobile == mobile.Trim())
+            .OrderByDescending(v => v.VisitDateTime)
+            .Take(20)
+            .ToListAsync();
+
+        return entries.Select(e =>
+        {
+            int? dur = (e.CheckInTime.HasValue && e.CheckOutTime.HasValue)
+                ? (int)(e.CheckOutTime.Value - e.CheckInTime.Value).TotalMinutes
+                : null;
+            return new VisitHistoryItem(
+                EntryId:         e.EntryId,
+                Purpose:         e.Purpose,
+                HostName:        e.Host?.Name       ?? "N/A",
+                HostDepartment:  e.Host?.Department ?? "N/A",
+                Status:          e.Status.ToString(),
+                VisitDateTime:   e.VisitDateTime,
+                CheckInTime:     e.CheckInTime,
+                CheckOutTime:    e.CheckOutTime,
+                DurationMinutes: dur
+            );
+        }).ToList();
+    }
+
 }

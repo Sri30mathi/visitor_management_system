@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VisitorManagement.API.DTOs;
+using VisitorManagement.API.Helpers;
 using VisitorManagement.API.Services;
 
 namespace VisitorManagement.API.Controllers;
@@ -13,8 +14,14 @@ namespace VisitorManagement.API.Controllers;
 [Produces("application/json")]
 public class VisitorsController : ControllerBase
 {
-    private readonly IVisitorService _svc;
-    public VisitorsController(IVisitorService svc) => _svc = svc;
+    private readonly IVisitorService  _svc;
+    private readonly IConfiguration   _config;
+
+    public VisitorsController(IVisitorService svc, IConfiguration config)
+    {
+        _svc    = svc;
+        _config = config;
+    }
 
     private string ActorId =>
         User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "system";
@@ -231,4 +238,85 @@ public class VisitorsController : ControllerBase
     private Dictionary<string, string[]> Errors() =>
         ModelState.ToDictionary(k => k.Key,
             v => v.Value!.Errors.Select(e => e.ErrorMessage).ToArray());
+
+    /// <summary>Check if a mobile number has an active (Registered/CheckedIn) visit.</summary>
+    [HttpGet("check-mobile/{mobile}")]
+    [ProducesResponseType(typeof(ApiResponse<ActiveVisitResponse>), 200)]
+    public async Task<IActionResult> CheckMobile(string mobile)
+    {
+        try
+        {
+            var result = await _svc.CheckMobileAsync(mobile);
+            if (result is null)
+                return Ok(new ApiResponse<ActiveVisitResponse>(true, "No active visit found.", null));
+            return Ok(new ApiResponse<ActiveVisitResponse>(true, "Active visit found.", result));
+        }
+        catch (Exception ex) { return StatusCode(500, new ApiError(false, ex.Message)); }
+    }
+
+    /// <summary>Get full visit history for a mobile number (last 20 visits).</summary>
+    [HttpGet("visit-history/{mobile}")]
+    [ProducesResponseType(typeof(ApiResponse<List<VisitHistoryItem>>), 200)]
+    public async Task<IActionResult> VisitHistory(string mobile)
+    {
+        try
+        {
+            var result = await _svc.GetVisitHistoryAsync(mobile);
+            return Ok(new ApiResponse<List<VisitHistoryItem>>(true, "OK", result));
+        }
+        catch (Exception ex) { return StatusCode(500, new ApiError(false, ex.Message)); }
+    }
+
+    /// <summary>Generate QR code image encoding the visitor self-registration URL.</summary>
+    [HttpGet("registration-qr")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(ApiResponse<RegistrationQrDto>), 200)]
+    public IActionResult RegistrationQr([FromQuery] string? appUrl = null)
+    {
+        try
+        {
+            // Priority: query param → appsettings → auto-detect from request Origin/Referer
+            string resolvedUrl;
+
+            if (!string.IsNullOrWhiteSpace(appUrl))
+            {
+                resolvedUrl = appUrl.TrimEnd('/');
+            }
+            else if (!string.IsNullOrWhiteSpace(_config["AppUrl"]) &&
+                     !_config["AppUrl"]!.Contains("localhost:62356"))
+            {
+                resolvedUrl = _config["AppUrl"]!.TrimEnd('/');
+            }
+            else
+            {
+                // Auto-detect from Referer or Origin header (works when Flutter calls the API)
+                var referer = Request.Headers["Referer"].ToString();
+                var origin  = Request.Headers["Origin"].ToString();
+                var source  = string.IsNullOrEmpty(referer) ? origin : referer;
+
+                if (!string.IsNullOrEmpty(source))
+                {
+                    var uri = new Uri(source);
+                    resolvedUrl = $"{uri.Scheme}://{uri.Host}:{uri.Port}";
+                }
+                else
+                {
+                    resolvedUrl = _config["AppUrl"]?.TrimEnd('/') ?? "http://localhost:5000";
+                }
+            }
+
+            var registrationUrl = $"{resolvedUrl}/#/visitors/new";
+
+            // Use ECCLevel.L for shorter URLs (more reliable encoding)
+            var qrBase64 = QrImageHelper.GenerateBase64Png(registrationUrl, 6);
+
+            return Ok(new ApiResponse<RegistrationQrDto>(true, "OK",
+                new RegistrationQrDto(registrationUrl, qrBase64)));
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new ApiError(false, $"QR generation failed: {ex.Message}"));
+        }
+    }
+
 }

@@ -381,3 +381,13 @@ D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\VisitorManage
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\visitormanagement.api.genruntimeconfig.cache
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\ref\VisitorManagement.API.dll
 D:\intern_project\original\visitor_management_api\obj\Debug\net8.0\visitormanagement.api.sourcelink.json
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\MailKit.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\MimeKit.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+D:\intern_project\original\visitor_management_api\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll

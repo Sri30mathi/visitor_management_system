@@ -14,8 +14,7 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
-    builder.Host.UseSerilog((
-        ctx, lc) => lc
+    builder.Host.UseSerilog((ctx, lc) => lc
         .ReadFrom.Configuration(ctx.Configuration)
         .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
         .WriteTo.File("logs/api-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14));
@@ -77,6 +76,8 @@ try
     builder.Services.AddScoped<IAuthService,         AuthService>();
     builder.Services.AddScoped<IVisitorService,      VisitorService>();
     builder.Services.AddScoped<IHostService,         HostService>();
+    builder.Services.AddScoped<INotificationService, NotificationService>();
+    builder.Services.AddHttpClient("WhatsApp");  // named client for Meta Cloud API
 
     builder.Services.AddControllers()
         .AddJsonOptions(o =>

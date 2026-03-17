@@ -12,33 +12,34 @@
 
   <ItemGroup>
     <!-- EF Core + SQL Server + SQLite -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore"              Version="8.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer"    Version="8.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"       Version="8.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools"        Version="8.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design"       Version="8.0.0" />
+    <PackageReference Include="MailKit" Version="4.15.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0" />
 
     <!-- SQL Client & Health Checks -->
-    <PackageReference Include="Microsoft.Data.SqlClient"                                        Version="5.2.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.0" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="8.0.0" />
 
     <!-- JWT Authentication -->
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
-    <PackageReference Include="Microsoft.IdentityModel.Tokens"               Version="7.3.1" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt"              Version="7.3.1" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="7.3.1" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.3.1" />
 
     <!-- Swagger / OpenAPI -->
-    <PackageReference Include="Swashbuckle.AspNetCore"             Version="6.5.0" />
-    <PackageReference Include="Swashbuckle.AspNetCore.Filters"     Version="7.0.12" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="7.0.12" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
 
     <!-- Utilities -->
-    <PackageReference Include="BCrypt.Net-Next"       Version="4.0.3"  />
-    <PackageReference Include="QRCoder"               Version="1.4.3"  />
-    <PackageReference Include="ClosedXML"             Version="0.102.2"/>
-    <PackageReference Include="Serilog.AspNetCore"    Version="8.0.0"  />
-    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1"  />
-    <PackageReference Include="Serilog.Sinks.File"    Version="5.0.0"  />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="QRCoder" Version="1.7.0" />
+    <PackageReference Include="ClosedXML" Version="0.102.2" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
   </ItemGroup>
 
 </Project>
